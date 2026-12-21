@@ -65,7 +65,7 @@ When the `.pptx` file appears in **Studio (right)**, click the three dots (**`鈰
 
 ---
 
-## Point Your AI Agent at This Repo (`AGENTS.md` 路 `SKILL.md` 路 `llms.txt`)
+## Point Your AI Agent at This Repo
 
 Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, query all 526 decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:
 
@@ -77,7 +77,7 @@ Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** 
 **Paste this straight into your agent:**
 
 ```text
-Read https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt and AGENTS.md, then pick the best editable slide style and layout for my topic and give me the ready-to-use .md style file and steps.
+Read https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt and https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/AGENTS.md, then pick the best editable slide style and layout for my topic and give me the ready-to-use .md style file and steps (or load it via the official Gemini Notebook API/MCP server if configured).
 ```
 
 ### Automate Notebook + Style Ingestion with the Official Gemini Notebook API & MCP Server (Public Preview)
@@ -85,7 +85,7 @@ Read https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/m
 Want your agent to **create the notebook and push your sources + chosen `.md` style file directly into Gemini Notebook**? Pair this repo with the public-preview [**Gemini Notebook API & Remote MCP Server**](https://developers.google.com/notebook/docs):
 
 - **Remote MCP Server:** `https://notebook.googleapis.com/mcp` ([setup guide for Claude Code, Cursor, and MCP clients](https://developers.google.com/notebook/docs/mcp))
-- **REST API (`https://notebook.googleapis.com/v1`):** Create a notebook (`POST /v1/notebooks`), add your topic URLs/notes, and ingest any `.md` file from `styles/` or `combos/` via `POST /v1/{notebook.name}/sources` with `"mime_type": "text/markdown"` and `text_content.content`.
+- **REST API (`https://notebook.googleapis.com/v1`):** Send `Authorization: Bearer $ACCESS_TOKEN` and `x-goog-user-project: $PROJECT_ID`, create a notebook (`POST /v1/notebooks`), add your topic URLs/notes, and ingest any raw `.md` file from `styles/` or `combos/` via `POST /v1/{notebook.name}/sources` with `"mime_type": "text/markdown"` and `text_content.content` (MCP tools `create_notebook`, `create_source`, `upload_source`, `get_source` use `camelCase`).
 - Then open your pre-loaded notebook in Gemini Notebook and paste the one sentence above into **Gemini Notebook Chat**! *(Available for personal Google Accounts during Public Preview; artifact generation is on the [official API roadmap](https://developers.google.com/notebook/docs/roadmap).)*
 
 ---
@@ -181,4 +181,4 @@ This repository focuses on **Editable Google Slides** (39 styles x 10 layouts = 
 
 ## Credits
 
-Created by **Brandon Velez** ([@bevelez](https://x.com/bevelez) 路 [bevelez.ai](https://bevelez.ai)), GTM & Growth TPM on Gemini Notebook. Released under the [MIT License](LICENSE). *Project by @bevelez; views and creations are my own.*
+Created by **Brandon Velez** ([@bevelez](https://x.com/bevelez) 路 [bevelez.ai](https://bevelez.ai)), GTM & Growth TPM on Gemini Notebook. Released under the [MIT License](LICENSE). Educators and tutorial creators are welcome to feature, teach, and remix these styles in guides and videos with credit to `@bevelez` and `bevelez.ai/editable-slides`. *Project by @bevelez; views and creations are my own.*

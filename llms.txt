@@ -12,8 +12,8 @@
 - [DIRECTORY_390.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/DIRECTORY_390.md): Human-readable directory of all 390 combos + 136 global decks
 
 ## Official Gemini Notebook API & MCP Server (Public Preview)
-- [Gemini Notebook API Docs](https://developers.google.com/notebook/docs): REST API (`https://notebook.googleapis.com/v1`) and remote MCP Server (`https://notebook.googleapis.com/mcp`) for creating notebooks and ingesting user sources + any `.md` style file programmatically (`mime_type: "text/markdown"`, `text_content.content`).
-- [MCP Setup Guide](https://developers.google.com/notebook/docs/mcp): Streamable HTTP MCP server for Claude Code, Cursor, Antigravity, and other MCP clients (personal Google Accounts in Public Preview).
+- [Gemini Notebook API Docs](https://developers.google.com/notebook/docs): REST API (`https://notebook.googleapis.com/v1`, requires both `Authorization: Bearer $ACCESS_TOKEN` and `x-goog-user-project: $PROJECT_ID`, `snake_case`: `mime_type: "text/markdown"`, `text_content.content`) and remote MCP Server (`https://notebook.googleapis.com/mcp`).
+- [MCP Setup Guide](https://developers.google.com/notebook/docs/mcp): Streamable HTTP MCP tools (`create_notebook`, `create_source`, `upload_source`, `get_source`) using `camelCase` (`displayName`, `mimeType: "text/markdown"`, `textContent: { content }`). Personal Google Accounts only during Public Preview; fetch raw `.md` text directly rather than passing GitHub `/blob/` HTML URLs.
 
 ## Exact One-Sentence Gemini Notebook Chat Prompt
 Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
@@ -71,8 +71,13 @@ Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources 
 - [#38 Sunlit Pastel Colored-Pencil Storybook](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/styles/38_sunlit_pastel_colored_pencil.md) (default layout: Editorial Frame; live sample: https://docs.google.com/presentation/d/1Bs8SbLBHen4CsgeQEOKrlWBCFJYeqhiWD2v31X3z4Qg/edit?usp=sharing)
 - [#39 Blue-Hour Twilight Watercolor Storybook](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/styles/39_blue_hour_twilight_watercolor.md) (default layout: Horizon Panorama; live sample: https://docs.google.com/presentation/d/14Z7j4RIwDrIAOD8oOUZj_PmbydWotsoMvW5ZHOa1vRY/edit?usp=sharing)
 
-## Cross-Layout Combos (combos/)
-- All 351 non-default `style x layout` pre-mixed .md files live under `combos/` and are indexed with exact paths in `catalog_390.json` (`decks[].style_file`).
+## Cross-Layout Combos (combos/) — Deterministic Raw URL Formula (No 847 KB JSON Needed)
+- All 351 non-default `style x layout` pre-mixed `.md` files use a **single underscore** between `<style_stem>` and `<layout_underscored>`:
+  `https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/combos/<style_stem>_<layout_underscored>.md`
+- Example: Style `#01` (`styles/01_ukiyoe_edo_woodblock.md`) + `L03 Banner + 3 Cols` -> `https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/combos/01_ukiyoe_edo_woodblock_banner_3_cols.md`
+- The 10 exact `<layout_underscored>` suffixes:
+  `horizon_panorama` (L01), `center_stage` (L02), `banner_3_cols` (L03), `blueprint_grid` (L04), `split_angle` (L05), `poster_grid` (L06), `scroll_layout` (L07), `retro_frame` (L08), `dark_editorial` (L09), `editorial_frame` (L10)
+- *(Note: each style's default layout lives under `styles/<style_stem>.md` above, not `combos/`. Only query `catalog_390.json` (~847 KB) locally when you specifically need a sample deck's `make_copy_url` or `chat_prompt_native`.)*
 
 ## Companion Links
 - Interactive 390 Explorer: https://bevelez.ai/editable-slides/

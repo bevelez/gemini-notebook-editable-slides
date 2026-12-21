@@ -571,11 +571,11 @@ def render_readme(cat: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         f"[**Interactive 390 Explorer (`bevelez.ai`)**]({EXPLORER_URL}) &nbsp;·&nbsp; "
+        f"[**Agent Instructions (`AGENTS.md`)**](AGENTS.md) &nbsp;·&nbsp; "
+        f"[**`llms.txt`**](llms.txt) &nbsp;·&nbsp; "
         f"[**Full Deck Directory (`DIRECTORY_390.md`)**](DIRECTORY_390.md) &nbsp;·&nbsp; "
-        f"[**Public Google Drive Folder**]({cat['public_drive_folder_url']}) &nbsp;·&nbsp; "
         f"[**Style Maker (`#40`)**]({STYLE_MAKER_URL}) &nbsp;·&nbsp; "
-        f"[**Start Guide (10 Languages)**]({START_GUIDE_URL}) &nbsp;·&nbsp; "
-        f"[**Studio Companion Repo (`secret-menu`)**]({SECRET_MENU_URL})"
+        f"[**Start Guide**]({START_GUIDE_URL})"
     )
     lines.append("")
     lines.append("</div>")
@@ -641,6 +641,37 @@ def render_readme(cat: dict[str, Any]) -> str:
     lines.append(
         "> Need help making a copy on a computer or phone? Read [`HOW_TO_AND_FAQ.md`](HOW_TO_AND_FAQ.md) or follow the 10-language walkthrough at [bevelez.ai/start/#c-3-2b](https://bevelez.ai/start/#c-3-2b)."
     )
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## Point Your AI Agent at This Repo")
+    lines.append("")
+    lines.append(
+        "Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, "
+        "query all 526 decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:"
+    )
+    lines.append("")
+    lines.append("- **[`llms.txt`](llms.txt)** — Single raw URL listing all 39 styles, 10 layouts, and the exact combo URL formula (`https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt`)")
+    lines.append("- **[`AGENTS.md`](AGENTS.md)** — Token-lean instructions for style matching, exact Gemini Notebook Chat prompting, API/MCP automation, and local `.pptx` generation")
+    lines.append("- **[`.agents/skills/gemini-notebook-editable-slides/SKILL.md`](.agents/skills/gemini-notebook-editable-slides/SKILL.md)** — Drop-in Agent Skill you can copy straight into any agent's skills folder")
+    lines.append("- **[`catalog_390.json`](catalog_390.json)** — Machine-readable index of all 390 English combos + 136 native non-English decks (`google_slides_url`, `make_copy_url`, `pptx_download_url`, `style_file`, `chat_prompt_native`, and editable box counts)")
+    lines.append("")
+    lines.append("**Paste this straight into your agent:**")
+    lines.append("")
+    lines.append("```text")
+    lines.append("Read https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt and https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/AGENTS.md, then pick the best editable slide style and layout for my topic and give me the ready-to-use .md style file and steps (or load it via the official Gemini Notebook API/MCP server if configured).")
+    lines.append("```")
+    lines.append("")
+    lines.append("### Automate Notebook + Style Ingestion with the Official Gemini Notebook API & MCP Server (Public Preview)")
+    lines.append("")
+    lines.append(
+        "Want your agent to **create the notebook and push your sources + chosen `.md` style file directly into Gemini Notebook**? "
+        "Pair this repo with the public-preview [**Gemini Notebook API & Remote MCP Server**](https://developers.google.com/notebook/docs):"
+    )
+    lines.append("")
+    lines.append("- **Remote MCP Server:** `https://notebook.googleapis.com/mcp` ([setup guide for Claude Code, Cursor, and MCP clients](https://developers.google.com/notebook/docs/mcp))")
+    lines.append("- **REST API (`https://notebook.googleapis.com/v1`):** Send `Authorization: Bearer $ACCESS_TOKEN` and `x-goog-user-project: $PROJECT_ID`, create a notebook (`POST /v1/notebooks`), add your topic URLs/notes, and ingest any raw `.md` file from `styles/` or `combos/` via `POST /v1/{notebook.name}/sources` with `\"mime_type\": \"text/markdown\"` and `text_content.content` (MCP tools `create_notebook`, `create_source`, `upload_source`, `get_source` use `camelCase`).")
+    lines.append("- Then open your pre-loaded notebook in Gemini Notebook and paste the one sentence above into **Gemini Notebook Chat**! *(Available for personal Google Accounts during Public Preview; artifact generation is on the [official API roadmap](https://developers.google.com/notebook/docs/roadmap).)*")
     lines.append("")
     lines.append("---")
     lines.append("")
@@ -768,6 +799,9 @@ def render_readme(cat: dict[str, Any]) -> str:
     lines.append("")
     lines.append("| Path | Contents |")
     lines.append("| :--- | :--- |")
+    lines.append("| [`AGENTS.md`](AGENTS.md) | Concise instructions for AI coding agents pointed at this repo |")
+    lines.append("| [`llms.txt`](llms.txt) | Single-URL raw-link directory of all 39 styles, 10 layouts, and agent entry points |")
+    lines.append("| [`.agents/skills/gemini-notebook-editable-slides/SKILL.md`](.agents/skills/gemini-notebook-editable-slides/SKILL.md) | Drop-in Agent Skill for Antigravity, Claude Code, Codex, Cursor, and Gemini CLI |")
     lines.append("| [`styles/`](styles/) | All **39** multilingual-upgraded unified `.md` style files (default layout for each style) |")
     lines.append("| [`layouts/`](layouts/) | All **10** standalone slide layout blueprints + [`layouts/README.md`](layouts/README.md) |")
     lines.append("| [`combos/`](combos/) | All **351** pre-mixed multilingual-upgraded `style + layout` `.md` files |")
@@ -785,6 +819,7 @@ def render_readme(cat: dict[str, Any]) -> str:
     lines.append(
         "Created by **Brandon Velez** ([@bevelez](https://x.com/bevelez) · [bevelez.ai](https://bevelez.ai)), "
         "GTM & Growth TPM on Gemini Notebook. Released under the [MIT License](LICENSE). "
+        "Educators and tutorial creators are welcome to feature, teach, and remix these styles in guides and videos with credit to `@bevelez` and `bevelez.ai/editable-slides`. "
         "*Project by @bevelez; views and creations are my own.*"
     )
     lines.append("")
