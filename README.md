@@ -8,7 +8,7 @@
 
 `39 visual styles` · `10 slide layouts` · `390 ready-made .md mixes` · `526 Live Google Slides` · `12 Languages Ready` · `MIT Open Source`
 
-[**Interactive 390 Explorer (`bevelez.ai`)**](https://bevelez.ai/editable-slides/) &nbsp;·&nbsp; [**Full Deck Directory (`DIRECTORY_390.md`)**](DIRECTORY_390.md) &nbsp;·&nbsp; [**Public Google Drive Folder**](https://drive.google.com/drive/folders/1ZE-hFE9W-GXAR4hR4UBpiTSlFBaJNSsU) &nbsp;·&nbsp; [**Style Maker (`#40`)**](https://notebook.google.com/notebook/74eec442-ec94-4b84-b2cd-2f6b2eeaa720) &nbsp;·&nbsp; [**Start Guide (10 Languages)**](https://bevelez.ai/start/#c-3-2b) &nbsp;·&nbsp; [**Studio Companion Repo (`secret-menu`)**](https://github.com/bevelez/gemini-notebook-secret-menu)
+[**Interactive 390 Explorer (`bevelez.ai`)**](https://bevelez.ai/editable-slides/) &nbsp;·&nbsp; [**Agent Instructions (`AGENTS.md`)**](AGENTS.md) &nbsp;·&nbsp; [**`llms.txt`**](llms.txt) &nbsp;·&nbsp; [**Full Deck Directory (`DIRECTORY_390.md`)**](DIRECTORY_390.md) &nbsp;·&nbsp; [**Style Maker (`#40`)**](https://notebook.google.com/notebook/74eec442-ec94-4b84-b2cd-2f6b2eeaa720) &nbsp;·&nbsp; [**Start Guide**](https://bevelez.ai/start/#c-3-2b)
 
 </div>
 
@@ -45,7 +45,7 @@
   </tr>
 </table>
 
-Turn your PDFs, class notes, docs, articles, or links inside [**Gemini Notebook**](https://notebook.google.com/) into custom-illustrated **Google Slides** with editable titles, numbers, native tables, and speaker notes, right alongside **Studio Slide Deck**. **526 real Google Slides decks** are live right now (`390` English combinations + `136` native decks across 11 more languages), and all 390 ready-made `.md` style and combo files work in Gemini Notebook today.
+Turn your PDFs, class notes, docs, articles, or links inside [**Gemini Notebook**](https://notebook.google.com/) into custom-illustrated **Google Slides** with editable titles, numbers, native tables, and speaker notes, right alongside **Studio Slide Deck**. **526 real Google Slides decks** are live right now (`390` English combinations + `136` native decks across 11 more languages), and all 390 ready-made `.md` style and combo files work in Gemini Notebook today. *(The Gemini Notebook team also has in-app improvements coming soon to make this even easier!)*
 
 ---
 
@@ -62,6 +62,23 @@ Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources 
 When the `.pptx` file appears in **Studio (right)**, click the three dots (**`⋮`**) and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes). **When you finish, uncheck the style file** in **Sources (left)** so it does not change your other Gemini Notebook answers or Audio Overviews.
 
 > Need help making a copy on a computer or phone? Read [`HOW_TO_AND_FAQ.md`](HOW_TO_AND_FAQ.md) or follow the 10-language walkthrough at [bevelez.ai/start/#c-3-2b](https://bevelez.ai/start/#c-3-2b).
+
+---
+
+## Point Your AI Agent at This Repo (`AGENTS.md` · `SKILL.md` · `llms.txt`)
+
+Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, query all 526 decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:
+
+- **[`llms.txt`](llms.txt)** — Single raw URL listing all 39 styles, 10 layouts, and catalog links (`https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt`)
+- **[`AGENTS.md`](AGENTS.md)** — Token-lean instructions for style matching, exact Gemini Notebook Chat prompting, and local `.pptx` generation
+- **[`.agents/skills/gemini-notebook-editable-slides/SKILL.md`](.agents/skills/gemini-notebook-editable-slides/SKILL.md)** — Drop-in Agent Skill you can copy straight into any agent's skills folder
+- **[`catalog_390.json`](catalog_390.json)** — Machine-readable index of all 390 English combos + 136 native non-English decks (`google_slides_url`, `make_copy_url`, `pptx_download_url`, `style_file`, `chat_prompt_native`, and editable box counts)
+
+**Paste this straight into your agent:**
+
+```text
+Read https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt and AGENTS.md, then pick the best editable slide style and layout for my topic and give me the ready-to-use .md style file and steps.
+```
 
 ---
 
@@ -139,6 +156,9 @@ This repository focuses on **Editable Google Slides** (39 styles x 10 layouts = 
 
 | Path | Contents |
 | :--- | :--- |
+| [`AGENTS.md`](AGENTS.md) | Concise instructions for AI coding agents pointed at this repo |
+| [`llms.txt`](llms.txt) | Single-URL raw-link directory of all 39 styles, 10 layouts, and agent entry points |
+| [`.agents/skills/gemini-notebook-editable-slides/SKILL.md`](.agents/skills/gemini-notebook-editable-slides/SKILL.md) | Drop-in Agent Skill for Antigravity, Claude Code, Codex, Cursor, and Gemini CLI |
 | [`styles/`](styles/) | All **39** multilingual-upgraded unified `.md` style files (default layout for each style) |
 | [`layouts/`](layouts/) | All **10** standalone slide layout blueprints + [`layouts/README.md`](layouts/README.md) |
 | [`combos/`](combos/) | All **351** pre-mixed multilingual-upgraded `style + layout` `.md` files |
