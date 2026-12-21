@@ -80,6 +80,14 @@ Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** 
 Read https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt and AGENTS.md, then pick the best editable slide style and layout for my topic and give me the ready-to-use .md style file and steps.
 ```
 
+### Automate Notebook + Style Ingestion with the Official Gemini Notebook API & MCP Server (Public Preview)
+
+Want your agent to **create the notebook and push your sources + chosen `.md` style file directly into Gemini Notebook**? Pair this repo with the public-preview [**Gemini Notebook API & Remote MCP Server**](https://developers.google.com/notebook/docs):
+
+- **Remote MCP Server:** `https://notebook.googleapis.com/mcp` ([setup guide for Claude Code, Cursor, and MCP clients](https://developers.google.com/notebook/docs/mcp))
+- **REST API (`https://notebook.googleapis.com/v1`):** Create a notebook (`POST /v1/notebooks`), add your topic URLs/notes, and ingest any `.md` file from `styles/` or `combos/` via `POST /v1/{notebook.name}/sources` with `"mime_type": "text/markdown"` and `text_content.content`.
+- Then open your pre-loaded notebook in Gemini Notebook and paste the one sentence above into **Gemini Notebook Chat**! *(Available for personal Google Accounts during Public Preview; artifact generation is on the [official API roadmap](https://developers.google.com/notebook/docs/roadmap).)*
+
 ---
 
 ## 10 Mix-and-Match Slide Layouts (`layouts/`)

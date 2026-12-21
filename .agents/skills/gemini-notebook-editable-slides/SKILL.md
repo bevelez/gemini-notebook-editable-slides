@@ -27,7 +27,14 @@ Include each recommendation's:
 - Exact `.md` path (or raw URL) from `decks[].style_file`
 - Live sample Google Slides link (`decks[].google_slides_url`) or Make-a-Copy link (`decks[].make_copy_url`)
 
-### 2. Give Exact Gemini Notebook Instructions (Or Run Them)
+### 2. Optional: Pre-Load the Notebook Automatically via the Gemini Notebook API or MCP Server (Public Preview)
+If the user has Google's public-preview **Gemini Notebook API** (`https://notebook.googleapis.com/v1`) or remote **MCP server** (`https://notebook.googleapis.com/mcp`, docs: `https://developers.google.com/notebook/docs`) configured on a personal Google Account:
+1. Create a notebook (`POST /v1/notebooks` or MCP tool).
+2. Ingest the user's web URLs, YouTube links, or notes as sources (`POST /v1/{notebook.name}/sources`).
+3. Ingest the chosen `.md` style file directly as Markdown (`mime_type: "text/markdown"`, `text_content.content: "<raw .md text>"`) and wait until `state == "ACTIVE"`.
+4. Hand the user their pre-loaded notebook URL (`https://notebook.google.com/notebook/<id>`) and the 1-sentence prompt below! *(Artifact generation is on the public API roadmap, so Step 3 below runs inside Gemini Notebook Chat.)*
+
+### 3. Give Exact Gemini Notebook Instructions (Or Run Them)
 1. Open [Gemini Notebook](https://notebook.google.com/) and add the user's topic files in **Sources (left)**.
 2. Add **exactly ONE** chosen `.md` style file (`Add sources -> Copied text -> paste -> Insert`, or upload the `.md` file).
 3. Check the box beside the user's topic files AND check the box beside that **one** style file.

@@ -11,6 +11,10 @@
 - [HOW_TO_AND_FAQ.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/HOW_TO_AND_FAQ.md): Plain-English walkthrough + 11 non-English native Gemini Notebook Chat prompts
 - [DIRECTORY_390.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/DIRECTORY_390.md): Human-readable directory of all 390 combos + 136 global decks
 
+## Official Gemini Notebook API & MCP Server (Public Preview)
+- [Gemini Notebook API Docs](https://developers.google.com/notebook/docs): REST API (`https://notebook.googleapis.com/v1`) and remote MCP Server (`https://notebook.googleapis.com/mcp`) for creating notebooks and ingesting user sources + any `.md` style file programmatically (`mime_type: "text/markdown"`, `text_content.content`).
+- [MCP Setup Guide](https://developers.google.com/notebook/docs/mcp): Streamable HTTP MCP server for Claude Code, Cursor, Antigravity, and other MCP clients (personal Google Accounts in Public Preview).
+
 ## Exact One-Sentence Gemini Notebook Chat Prompt
 Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
 

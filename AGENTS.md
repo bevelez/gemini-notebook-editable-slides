@@ -25,7 +25,30 @@ This repository (`bevelez/gemini-notebook-editable-slides`) is a structured, MIT
    - Playful / retro / bold visual hooks: `#05`, `#07`, `#09`, `#10`, `#18`, `#24`, `#26`, `#32`
 3. Look up the matching entry in `decks[]` to retrieve the exact ready-to-use `.md` path (`style_file`: either `styles/<slug>.md` for the style's default layout or `combos/<num>_<style>__<layout>.md` for any of the 351 cross-layout mixes).
 
-### Workflow 2: Running Inside Gemini Notebook
+### Workflow 2: Automate Setup with the Official Gemini Notebook API & MCP Server (Public Preview)
+Google's public-preview **Gemini Notebook API** (`https://notebook.googleapis.com/v1`) and remote **MCP Server** (`https://notebook.googleapis.com/mcp`, docs: `https://developers.google.com/notebook/docs`) let agents create a notebook and ingest both the user's sources and a chosen `.md` style file automatically — no manual copy-paste required!
+
+- **Prerequisites (Public Preview):** Personal Google Account (Google Workspace accounts are not yet supported), one-time sign-in at `https://notebook.google.com/`, `gcloud services enable notebook.googleapis.com --project="$PROJECT_ID"`, and ADC with the `notebook` scope:
+  ```bash
+  gcloud auth application-default login \
+    --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/notebook"
+  ```
+- **Option A — Remote MCP Server (`https://notebook.googleapis.com/mcp`):** Connect via Streamable HTTP with headers `Authorization: Bearer $ACCESS_TOKEN` and `x-goog-user-project: $PROJECT_ID` (see `https://developers.google.com/notebook/docs/mcp`), create a notebook, add the user's sources, and ingest the chosen `.md` style file as a Markdown source.
+- **Option B — REST API (`https://notebook.googleapis.com/v1`):**
+  1. `POST https://notebook.googleapis.com/v1/notebooks` with `{"display_name": "<Title>"}` → returns `name` (`notebooks/<id>`).
+  2. `POST https://notebook.googleapis.com/v1/{notebook.name}/sources` with the user's URLs (`web_content.url`) or inline text/Markdown (`text_content.content`).
+  3. `POST https://notebook.googleapis.com/v1/{notebook.name}/sources` with the chosen `.md` file from `styles/` or `combos/`:
+     ```json
+     {
+       "display_name": "32_sunlit_3d_cel_hd.md",
+       "mime_type": "text/markdown",
+       "text_content": { "content": "<contents of styles/32_sunlit_3d_cel_hd.md>" }
+     }
+     ```
+  4. Poll `GET https://notebook.googleapis.com/v1/{source.name}` until `state` is `"ACTIVE"`.
+- **Handoff to User (Until Artifact Generation Lands on the API Roadmap):** Give the user the direct notebook link (`https://notebook.google.com/notebook/<id>`) and the exact 1-sentence Gemini Notebook Chat prompt below so they can generate and export to Google Slides in one click!
+
+### Workflow 3: Running Manually Inside Gemini Notebook
 1. Have the user upload (or paste via `Add sources -> Copied text -> Insert`) their topic files plus **exactly ONE** `.md` file from `styles/` or `combos/`.
 2. Check the box beside the user's topic files AND check **ONLY ONE** style `.md` file in **Sources (left)**.
 3. Paste this **exact** sentence into **Gemini Notebook Chat** (do not paraphrase `Editable Slides blueprint` — it matches the section heading inside all 390 `.md` files):
@@ -39,7 +62,7 @@ Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources 
 4. When the `.pptx` appears in **Studio (right)**, click the three dots (`⋮`) and select **Export to Google Slides**.
 5. **Cleanup:** Always remind the user to uncheck the style `.md` file in **Sources (left)** when finished so it does not affect future Gemini Notebook Chat answers or Audio Overviews.
 
-### Workflow 3: Building Local Editable `.pptx` or Remixing Styles
+### Workflow 4: Building Local Editable `.pptx` or Remixing Styles
 Every `.md` file in `styles/` and `combos/` is a self-contained design spec with:
 - Art medium & lighting rules
 - Exact 5-color hex palette
