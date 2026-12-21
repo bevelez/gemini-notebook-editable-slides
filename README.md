@@ -56,10 +56,10 @@ Turn your PDFs, class notes, docs, articles, or links inside [**Gemini Notebook*
 3. **Ask Gemini Notebook Chat, then export to Google Slides:** Paste this one sentence into **Gemini Notebook Chat**:
 
 ```text
-Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
+Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
 ```
 
-When the `.pptx` file appears in **Studio (right)**, click the three dots (**`⋮`**) and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes). **When you finish, uncheck the style file** in **Sources (left)** so it does not change your other Gemini Notebook answers or Audio Overviews.
+Want more or fewer slides? Just change `5-slide` to `3-slide`, `8-slide`, or `10-slide` before sending. When the `.pptx` file appears in **Studio (right)** on a computer (or mobile web browser), click the three dots (**`⋮`**) and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes). Using the **Gemini Notebook mobile app**? Tap **Open** with the **Google Slides** app installed, or open the same notebook on your computer. **When you finish, uncheck the style file** in **Sources (left)** so it does not change your other Gemini Notebook answers or Audio Overviews.
 
 > Need help making a copy on a computer or phone? Read [`HOW_TO_AND_FAQ.md`](HOW_TO_AND_FAQ.md) or follow the 10-language walkthrough at [bevelez.ai/start/#c-3-2b](https://bevelez.ai/start/#c-3-2b).
 

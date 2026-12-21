@@ -44,7 +44,7 @@ DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1ZE-hFE9W-GXAR4hR4UBp
 NOTEBOOK_URL = "https://notebook.google.com/"
 
 CHAT_PROMPT_EN = (
-    "Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources "
+    "Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources "
     "using the Editable Slides blueprint in my checked style file."
 )
 

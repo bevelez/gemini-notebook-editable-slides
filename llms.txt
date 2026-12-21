@@ -16,7 +16,8 @@
 - [MCP Setup Guide](https://developers.google.com/notebook/docs/mcp): Streamable HTTP MCP tools (`create_notebook`, `create_source`, `upload_source`, `get_source`) using `camelCase` (`displayName`, `mimeType: "text/markdown"`, `textContent: { content }`). Personal Google Accounts only during Public Preview; fetch raw `.md` text directly rather than passing GitHub `/blob/` HTML URLs.
 
 ## Exact One-Sentence Gemini Notebook Chat Prompt
-Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
+Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
+*(Change `5-slide` to `3-slide`, `8-slide`, or `10-slide` for any deck length.)*
 
 ## 10 Standalone Slide Layout Blueprints (layouts/)
 - [L01 Horizon Panorama](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/layouts/01_horizon_panorama.md): Full-bleed art + open-sky title

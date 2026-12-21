@@ -25,10 +25,11 @@ In **Sources (left)**:
 ### Step 3: Paste one sentence in Gemini Notebook Chat and export
 1. Paste this exact sentence into **Gemini Notebook Chat**:
    ```text
-   Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
+   Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
    ```
+   *(Want more or fewer slides? Just change `5-slide` to `3-slide`, `8-slide`, or `10-slide` before sending.)*
 2. Wait about 1 minute while Gemini Notebook creates custom artwork for your topic and builds the `.pptx` file.
-3. Look in **Studio (right)** for your new `.pptx` file. Click the three dots (**`⋮`**) beside it and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes).
+3. Look in **Studio (right)** for your new `.pptx` file. On a computer (or mobile web browser), click the three dots (**`⋮`**) beside it and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes). Using the **Gemini Notebook mobile app**? Tap **Open** with the **Google Slides** app installed, or open the same notebook on your computer.
 4. **Important cleanup step:** When you finish, **uncheck the style file** in **Sources (left)** so it does not change your other Gemini Notebook answers or Audio Overviews.
 
 ---
@@ -60,17 +61,17 @@ You do not need a translated style file. Upload your topic files in your languag
 
 | Language | Ready-to-Paste Request for Gemini Notebook Chat | Automatic Google Fonts & Layout Support |
 | :--- | :--- | :--- |
-| **日本語 (Japanese)** | `チェックしたソースの内容から、チェックしたスタイルファイルのEditable Slides設計図を使って、編集可能な3枚のPowerPoint（.pptx）スライドを作成してください。` | `Noto Serif JP` / `Noto Sans JP` + concise CJK title and table sizing |
-| **简体中文 (Simplified Chinese)** | `请根据我勾选的资料，按照勾选样式文件中的 Editable Slides 蓝图，制作一份 3 页可编辑的 PowerPoint (.pptx) 演示文稿。` | `Noto Serif SC` / `Noto Sans SC` + clean CJK wrap limits |
-| **繁體中文 (Traditional Chinese)** | `請根據我勾選的資料，依照勾選樣式檔中的 Editable Slides 藍圖，製作一份 3 頁可編輯的 PowerPoint (.pptx) 簡報。` | `Noto Serif TC` / `Noto Sans TC` + clean CJK wrap limits |
-| **Türkçe (Turkish)** | `Seçili kaynaklarımdan ve seçili stil dosyasındaki Editable Slides planından yararlanarak 3 slaytlık düzenlenebilir bir PowerPoint (.pptx) sunumu oluştur.` | Full Latin-Extended glyphs (`ş, ğ, ı, İ, ö, ü, ç`) + smart title scaling |
-| **Español (Spanish)** | `Crea una presentación editable de PowerPoint (.pptx) de 3 diapositivas con mis fuentes marcadas usando el plano de Editable Slides de mi archivo de estilo marcado.` | Full Spanish accents (`á, é, í, ó, ú, ñ, ¿, ¡`) + balanced heading fit |
-| **Português (Portuguese)** | `Crie uma apresentação editável de PowerPoint (.pptx) de 3 slides com as minhas fontes marcadas usando o modelo Editable Slides do meu arquivo de estilo marcado.` | Full Portuguese diacritics (`ã, õ, ç, á, é, ê, ô`) + balanced heading fit |
-| **한국어 (Korean)** | `선택한 소스와 선택한 스타일 파일의 Editable Slides 설계도를 바탕으로 편집 가능한 3장짜리 PowerPoint(.pptx) 프레젠테이션을 만들어 주세요.` | `Noto Serif KR` / `Noto Sans KR` + crisp Hangul sizing |
-| **Français (French)** | `Crée une présentation PowerPoint (.pptx) modifiable de 3 diapositives à partir de mes sources cochées en suivant le plan Editable Slides de mon fichier de style coché.` | Full French accents (`é, è, ê, ç, à, œ`) + balanced heading fit |
-| **Italiano (Italian)** | `Crea una presentazione PowerPoint (.pptx) modificabile di 3 diapositive dalle mie fonti selezionate usando lo schema Editable Slides del file di stile selezionato.` | Full Italian accents (`à, è, é, ì, ò, ù`) + balanced heading fit |
-| **Tiếng Việt (Vietnamese)** | `Hãy tạo một bài thuyết trình PowerPoint (.pptx) có thể chỉnh sửa gồm 3 trang từ các nguồn đã chọn theo bố cục Editable Slides trong tệp phong cách đã chọn.` | Full Vietnamese diacritics + smart title scaling |
-| **العربية (Arabic RTL)** | `أنشئ عرضاً تقديمياً قابلاً للتعديل بصيغة PowerPoint (.pptx) من 3 شرائح من المصادر المحددة باستخدام مخطط Editable Slides في ملف النمط المحدد.` | `Noto Naskh Arabic` / `Noto Sans Arabic` + right-aligned RTL reading flow |
+| **日本語 (Japanese)** | `チェックしたソースの内容から、チェックしたスタイルファイルのEditable Slides設計図を使って、編集可能な5枚のPowerPoint（.pptx）スライドを作成してください。` | `Noto Serif JP` / `Noto Sans JP` + concise CJK title and table sizing |
+| **简体中文 (Simplified Chinese)** | `请根据我勾选的资料，按照勾选样式文件中的 Editable Slides 蓝图，制作一份 5 页可编辑的 PowerPoint (.pptx) 演示文稿。` | `Noto Serif SC` / `Noto Sans SC` + clean CJK wrap limits |
+| **繁體中文 (Traditional Chinese)** | `請根據我勾選的資料，依照勾選樣式檔中的 Editable Slides 藍圖，製作一份 5 頁可編輯的 PowerPoint (.pptx) 簡報。` | `Noto Serif TC` / `Noto Sans TC` + clean CJK wrap limits |
+| **Türkçe (Turkish)** | `Seçili kaynaklarımdan ve seçili stil dosyasındaki Editable Slides planından yararlanarak 5 slaytlık düzenlenebilir bir PowerPoint (.pptx) sunumu oluştur.` | Full Latin-Extended glyphs (`ş, ğ, ı, İ, ö, ü, ç`) + smart title scaling |
+| **Español (Spanish)** | `Crea una presentación editable de PowerPoint (.pptx) de 5 diapositivas con mis fuentes marcadas usando el plano de Editable Slides de mi archivo de estilo marcado.` | Full Spanish accents (`á, é, í, ó, ú, ñ, ¿, ¡`) + balanced heading fit |
+| **Português (Portuguese)** | `Crie uma apresentação editável de PowerPoint (.pptx) de 5 slides com as minhas fontes marcadas usando o modelo Editable Slides do meu arquivo de estilo marcado.` | Full Portuguese diacritics (`ã, õ, ç, á, é, ê, ô`) + balanced heading fit |
+| **한국어 (Korean)** | `선택한 소스와 선택한 스타일 파일의 Editable Slides 설계도를 바탕으로 편집 가능한 5장짜리 PowerPoint(.pptx) 프레젠테이션을 만들어 주세요.` | `Noto Serif KR` / `Noto Sans KR` + crisp Hangul sizing |
+| **Français (French)** | `Crée une présentation PowerPoint (.pptx) modifiable de 5 diapositives à partir de mes sources cochées en suivant le plan Editable Slides de mon fichier de style coché.` | Full French accents (`é, è, ê, ç, à, œ`) + balanced heading fit |
+| **Italiano (Italian)** | `Crea una presentazione PowerPoint (.pptx) modificabile di 5 diapositive dalle mie fonti selezionate usando lo schema Editable Slides del file di stile selezionato.` | Full Italian accents (`à, è, é, ì, ò, ù`) + balanced heading fit |
+| **Tiếng Việt (Vietnamese)** | `Hãy tạo một bài thuyết trình PowerPoint (.pptx) có thể chỉnh sửa gồm 5 trang từ các nguồn đã chọn theo bố cục Editable Slides trong tệp phong cách đã chọn.` | Full Vietnamese diacritics + smart title scaling |
+| **العربية (Arabic RTL)** | `أنشئ عرضاً تقديمياً قابلاً للتعديل بصيغة PowerPoint (.pptx) من 5 شرائح من المصادر المحددة باستخدام مخطط Editable Slides في ملف النمط المحدد.` | `Noto Naskh Arabic` / `Noto Sans Arabic` + right-aligned RTL reading flow |
 
 Check [`DIRECTORY_390.md#global-languages-showcase`](DIRECTORY_390.md#global-languages-showcase) for live non-English Google Slides examples across all 11 languages!
 
@@ -112,8 +113,11 @@ Checking two style files at once makes Gemini Notebook mix two different color p
 ### Why should I uncheck the style file when I am done?
 Leaving a style file checked in **Sources (left)** can affect later Gemini Notebook Chat answers, Audio Overviews, or Reports in that same notebook. Unchecking it as soon as your deck finishes keeps every other feature focused strictly on your own notes.
 
-### Can I ask for more than 3 slides?
-Yes! The default blueprint makes a crisp 3-slide structure (Cover, Native Table, and 3 Takeaways) so every sample stays easy to inspect and compare. If you want a longer deck, just change `3-slide` to `5-slide` or `6-slide` in your **Gemini Notebook Chat** request and describe what each slide should cover.
+### How do I open my `.pptx` file on a phone?
+On a computer (or mobile web browser at [notebook.google.com](https://notebook.google.com/)), clicking **`⋮ -> Export to Google Slides`** in Studio converts the `.pptx` straight into Google Slides with no extra app. If you are using the **Gemini Notebook mobile app**, Studio shows an **Open** button instead (and the Google Drive mobile app needs the **Google Slides** app installed to open `.pptx` files). Install the **Google Slides** mobile app to view and edit on your phone, or open the same notebook on your computer.
+
+### Can I customize how many slides it makes?
+Yes! The default sentence creates a **5-slide** deck, and every style file automatically scales to whatever slide count you ask for. Want a shorter or longer deck? Just change `5-slide` to `3-slide`, `8-slide`, or `10-slide` in your **Gemini Notebook Chat** request (and optionally tell it what you want each slide to focus on).
 
 ### Can I make a brand-new art style that is not in these 39?
 Yes! Open the [**Public Style Maker Notebook (`#40`)**](https://notebook.google.com/notebook/74eec442-ec94-4b84-b2cd-2f6b2eeaa720) (or build your own copy from [`gemini-notebook-secret-menu/style_forge_notebook/`](https://github.com/bevelez/gemini-notebook-secret-menu/tree/main/style_forge_notebook)), describe any look and any of the 10 slide layouts in plain English, and get a reusable `.md` style file in one reply.

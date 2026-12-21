@@ -76,12 +76,12 @@ Google's public-preview **Gemini Notebook API** (`https://notebook.googleapis.co
 3. Paste this **exact** sentence into **Gemini Notebook Chat** (do not paraphrase `Editable Slides blueprint` — it matches the section heading inside all 390 `.md` files):
 
 ```text
-Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
+Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
 ```
 
-*(For 5 slides, swap `3-slide` to `5-slide`. For non-English decks, use the native prompt from `global_languages[].chat_prompt_native` in `catalog_390.json` or `HOW_TO_AND_FAQ.md`.)*
+*(Want fewer or more slides? Swap `5-slide` to `3-slide`, `8-slide`, or `10-slide`. For non-English decks, use the native prompt from `global_languages[].chat_prompt_native` in `catalog_390.json` or `HOW_TO_AND_FAQ.md`.)*
 
-4. When the `.pptx` appears in **Studio (right)**, click the three dots (`⋮`) and select **Export to Google Slides**.
+4. When the `.pptx` appears in **Studio (right)** on web (computer or mobile browser), click the three dots (`⋮`) and select **Export to Google Slides**. *(If the user is on the Gemini Notebook mobile app, tell them to tap Open with the Google Slides mobile app installed, or open the same notebook on a computer.)*
 5. **Cleanup:** Always remind the user to uncheck the style `.md` file in **Sources (left)** when finished so it does not affect future Gemini Notebook Chat answers or Audio Overviews.
 
 ### Workflow 4: Building Local Editable `.pptx` or Remixing Styles

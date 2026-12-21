@@ -39,15 +39,15 @@ If the user has Google's public-preview **Gemini Notebook API** (`https://notebo
 1. Open [Gemini Notebook](https://notebook.google.com/) and add the user's topic files in **Sources (left)**.
 2. Add **exactly ONE** chosen `.md` style file (`Add sources -> Copied text -> paste -> Insert`, or upload the `.md` file).
 3. Check the box beside the user's topic files AND check the box beside that **one** style file.
-4. Paste this **exact** sentence into **Gemini Notebook Chat** (keep `Editable Slides blueprint` verbatim; swap `3-slide` to `5-slide` if the user wants a longer deck):
+4. Paste this **exact** sentence into **Gemini Notebook Chat** (keep `Editable Slides blueprint` verbatim; swap `5-slide` to `3-slide`, `8-slide`, or `10-slide` to customize deck length):
 
 ```text
-Make a 3-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
+Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
 ```
 
 *(For non-English decks, pull the native prompt from `global_languages[].chat_prompt_native` in `catalog_390.json` or `HOW_TO_AND_FAQ.md`.)*
 
-5. In **Studio (right)**, click the three dots (`⋮`) beside the generated `.pptx` file and select **Export to Google Slides**.
+5. In **Studio (right)** on web (computer or mobile browser), click the three dots (`⋮`) beside the generated `.pptx` file and select **Export to Google Slides**. *(In the Gemini Notebook mobile app, tap Open with the Google Slides app installed, or open the same notebook on a computer.)*
 6. Remind the user to **uncheck the style file in Sources (left)** once finished so it does not affect future Gemini Notebook answers or Audio Overviews.
 
 ### 4. Local `.pptx` Generation or Custom Style Remixing
