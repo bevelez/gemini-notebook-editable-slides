@@ -1,15 +1,15 @@
 # Editable Google Slides for Gemini Notebook
 
-> 39 art styles, 10 slide layouts, 390 ready-made .md style blueprints, 22 sample topic briefs, and 526 live Google Slides decks across 12 languages by @bevelez (MIT License).
+> 39 art styles, 10 slide layouts, 390 ready-made .md style blueprints, 22 sample topic briefs, and 877 live Google Slides decks across 12 languages (390/390 English + 390/390 Japanese + 97 across 10 more languages) by @bevelez (MIT License).
 > Interactive explorer: https://bevelez.ai/editable-slides/
-> Works today in Gemini Notebook. In-app improvements are coming soon.
+> Works today in Gemini Notebook (formerly NotebookLM).
 
 ## Agent Entry Points
 - [AGENTS.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/AGENTS.md): Complete agent instructions, style-selection guide, and exact Gemini Notebook workflow
 - [Agent Skill (SKILL.md)](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/.agents/skills/gemini-notebook-editable-slides/SKILL.md): Drop-in skill for Antigravity, Claude Code, Codex, Cursor, and Gemini CLI
-- [catalog_390.json](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/catalog_390.json): Machine-readable catalog of all 390 English combos + 136 native global decks (12 languages) with Google Slides URLs, Make-a-Copy URLs, .pptx links, and native Chat prompts
+- [catalog_390.json](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/catalog_390.json): Machine-readable catalog of all 390 English combos + 390 Japanese combos + 97 native global decks (877 live decks across 12 languages) with Google Slides URLs, Make-a-Copy URLs, .pptx links, and native Chat prompts
 - [HOW_TO_AND_FAQ.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/HOW_TO_AND_FAQ.md): Plain-English walkthrough + 11 non-English native Gemini Notebook Chat prompts
-- [DIRECTORY_390.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/DIRECTORY_390.md): Human-readable directory of all 390 combos + 136 global decks
+- [DIRECTORY_390.md](https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/DIRECTORY_390.md): Human-readable directory of all 390 English combos + 390 Japanese combos + 97 global decks
 
 ## Official Gemini Notebook API & MCP Server (Public Preview)
 - [Gemini Notebook API Docs](https://developers.google.com/notebook/docs): REST API (`https://notebook.googleapis.com/v1`, requires both `Authorization: Bearer $ACCESS_TOKEN` and `x-goog-user-project: $PROJECT_ID`, `snake_case`: `mime_type: "text/markdown"`, `text_content.content`) and remote MCP Server (`https://notebook.googleapis.com/mcp`).

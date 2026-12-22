@@ -1,8 +1,8 @@
 # AGENTS.md — Editable Google Slides for Gemini Notebook
 
-This repository (`bevelez/gemini-notebook-editable-slides`) is a structured, MIT-licensed catalog of **39 art styles**, **10 slide layouts**, **390 pre-mixed `.md` style blueprints**, **22 sample topic briefs**, and **526 verified Google Slides decks** across **12 languages**.
+This repository (`bevelez/gemini-notebook-editable-slides`) is a structured, MIT-licensed catalog of **39 art styles**, **10 slide layouts**, **390 pre-mixed `.md` style blueprints**, **22 sample topic briefs**, and **877 verified Google Slides decks** across **12 languages** (`390/390` English + `390/390` Japanese + `39` Simplified Chinese + `39` Spanish + `19` across 8 more languages).
 
-> Works today in Gemini Notebook. The Gemini Notebook team also has in-app improvements coming soon to make this even easier.
+> Works today in Gemini Notebook (formerly NotebookLM).
 
 ## Fast Discovery (Read This First)
 
@@ -11,7 +11,7 @@ This repository (`bevelez/gemini-notebook-editable-slides`) is a structured, MIT
   - `layouts[]` (`10`): `num, code, key, slug, label, tagline, file, featured_style`
   - `styles[]` (`39`): `num, slug, name, default_layout_key, default_layout_label, style_file, default_slides_url, default_pptx_url`
   - `decks[]` (`390`): every `style x layout` combination with `style_file` (`styles/*.md` or `combos/*.md`), `google_slides_url`, `make_copy_url`, `pptx_download_url`, `counts`
-  - `global_languages[]` (`136`): verified non-English decks (`ja, zh, es, zh-tw, tr, pt, ko, fr, it, vi, ar`) including `chat_prompt_native`
+  - `global_languages[]` (`487`): verified non-English decks (`390` Japanese across all 39 styles x 10 layouts + `39` Simplified Chinese + `39` Spanish + `19` across `zh-tw, tr, pt, ko, fr, it, vi, ar`) including `chat_prompt_native`
 - **`.agents/skills/gemini-notebook-editable-slides/SKILL.md`** — Drop-in Agent Skill compatible with Antigravity, Claude Code, Codex, Cursor, and Gemini CLI.
 
 ## How Agents Should Use This Repo

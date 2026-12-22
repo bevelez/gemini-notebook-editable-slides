@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Sync gemini-notebook-editable-slides from the live 390+136 (526-deck) factory manifests.
+"""Sync gemini-notebook-editable-slides from the live factory manifests (EN 390 + Global 136 + JA 351 = up to 877 decks).
 
 Reads:
   - <factory_dir>/manifest.json        (39 styles x 10 layouts = 390 English decks)
-  - <factory_dir>/i18n_manifest.json   (optional Global Languages decks: up to 39 JA + 39 ZH + 39 ES + 19 across zh-tw, tr, pt, ko, fr, it, vi, ar = 136 decks)
+  - <factory_dir>/i18n_manifest.json   (optional Global Languages default decks: 39 JA + 39 ZH + 39 ES + 19 across zh-tw, tr, pt, ko, fr, it, vi, ar = 136 decks)
+  - <factory_dir>/ja_351_manifest.json (optional Japanese non-default layout combos: 351 JA decks -> 390/390 JA total)
 
 Regenerates cleanly & idempotently:
   - README.md
@@ -13,6 +14,7 @@ Regenerates cleanly & idempotently:
 
 Usage:
   python3 scripts/sync_from_factory.py
+  python3 scripts/sync_from_factory.py --dry-run
   python3 scripts/sync_from_factory.py --factory-dir /path/to/factory_390
 """
 from __future__ import annotations
@@ -30,7 +32,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_FACTORY_DIR = pathlib.Path(
     os.environ.get(
         "FACTORY_390_DIR",
-        "/Users/brandonvelez/.gemini/antigravity/brain/6b0d0fd0-a6c0-47a4-9705-89aa210caff9/scratch/factory_390",
+        str(REPO_ROOT / "data" / "factory_390"),
     )
 )
 
@@ -286,7 +288,7 @@ def resolve_repo_topic_path(raw_topic_path: str) -> str:
 
 def load_factory_data(
     factory_dir: pathlib.Path,
-) -> tuple[dict[str, Any], list[dict[str, Any]], str]:
+) -> tuple[dict[str, Any], list[dict[str, Any]], str, dict[str, str]]:
     manifest_path = factory_dir / "manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(f"Factory manifest not found: {manifest_path}")
@@ -294,22 +296,62 @@ def load_factory_data(
 
     i18n_path = factory_dir / "i18n_manifest.json"
     i18n_entries: list[dict[str, Any]] = []
-    i18n_updated = ""
+    i18n_timestamps: list[str] = []
+    extra_folders: dict[str, str] = {}
     if i18n_path.exists():
         raw_i18n = json.loads(i18n_path.read_text(encoding="utf-8"))
         if isinstance(raw_i18n, list):
-            i18n_entries = raw_i18n
+            i18n_entries.extend(raw_i18n)
         elif isinstance(raw_i18n, dict):
-            i18n_updated = raw_i18n.get("updated_at") or raw_i18n.get("created_at") or ""
+            ts = raw_i18n.get("updated_at") or raw_i18n.get("created_at") or ""
+            if ts:
+                i18n_timestamps.append(ts)
             for key in ("entries", "proofs", "decks", "items"):
                 if isinstance(raw_i18n.get(key), list):
-                    i18n_entries = raw_i18n[key]
+                    i18n_entries.extend(raw_i18n[key])
                     break
-    return manifest, i18n_entries, i18n_updated
+
+    ja_351_path = factory_dir / "ja_351_manifest.json"
+    if ja_351_path.exists():
+        raw_ja = json.loads(ja_351_path.read_text(encoding="utf-8"))
+        if isinstance(raw_ja, dict):
+            ts = raw_ja.get("updated_at") or raw_ja.get("created_at") or ""
+            if ts:
+                i18n_timestamps.append(ts)
+            if raw_ja.get("public_folder_url"):
+                extra_folders["ja"] = raw_ja["public_folder_url"]
+            ja_entries = raw_ja.get("entries", [])
+        elif isinstance(raw_ja, list):
+            ja_entries = raw_ja
+        else:
+            ja_entries = []
+        seen_keys = {
+            (
+                str(e.get("lang", "")).lower().strip(),
+                str(e.get("style_num", "")).zfill(2),
+                e.get("layout_key", ""),
+            )
+            for e in i18n_entries
+        }
+        for je in ja_entries:
+            sig = (
+                str(je.get("lang", "ja")).lower().strip(),
+                str(je.get("style_num", "")).zfill(2),
+                je.get("layout_key", ""),
+            )
+            if sig not in seen_keys:
+                i18n_entries.append(je)
+                seen_keys.add(sig)
+
+    i18n_updated = max(i18n_timestamps) if i18n_timestamps else ""
+    return manifest, i18n_entries, i18n_updated, extra_folders
 
 
 def normalize_catalog(
-    manifest: dict[str, Any], i18n_raw: list[dict[str, Any]], i18n_updated: str = ""
+    manifest: dict[str, Any],
+    i18n_raw: list[dict[str, Any]],
+    i18n_updated: str = "",
+    extra_folders: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     raw_entries = manifest.get("entries", [])
     decks: list[dict[str, Any]] = []
@@ -389,9 +431,10 @@ def normalize_catalog(
     decks.sort(key=lambda d: (int(d["style_num"]), LAYOUT_ORDER.get(d["layout_key"], 99)))
     styles_list = [styles_map[k] for k in sorted(styles_map.keys(), key=int)]
 
-    # Normalize global language entries (supports 15-deck initial wave OR full 136-deck global wave!)
+    # Normalize global language entries (supports 136-deck global wave + 351 JA combos = 487 global decks!)
     global_decks: list[dict[str, Any]] = []
     by_lang_style: dict[str, dict[str, dict[str, Any]]] = {}
+    by_lang_combo: dict[str, dict[str, dict[str, Any]]] = {}
 
     for g in i18n_raw:
         lang = str(g.get("lang", "")).lower().strip()
@@ -403,8 +446,8 @@ def normalize_catalog(
             or LAYOUT_BY_KEY.get(lkey, {}).get("label")
             or LAYOUT_BY_SLUG.get(lslug, {}).get("label", lslug)
         )
-        raw_md = g.get("md_path") or g.get("md_filename") or ""
-        md_name = pathlib.Path(raw_md).name if raw_md else ""
+        raw_md = g.get("combo_md_path") or g.get("md_path") or g.get("md_filename") or ""
+        md_name = g.get("md_filename") or (pathlib.Path(raw_md).name if raw_md else "")
         is_def_i18n = bool(
             g.get("is_default")
             or (num in styles_map and styles_map[num]["default_layout_key"] == lkey)
@@ -414,8 +457,10 @@ def normalize_catalog(
         edit_url, copy_url, pptx_url = build_slides_urls(pid, g.get("slides_url", ""))
         is_live = bool(pid) and g.get("status", "pending") in {"done", "exported", "live"}
         info = LANG_INFO.get(lang, {"native": g.get("lang_label") or lang, "en": lang, "anchor": "lang-global-other"})
+        combo_key = g.get("key") or f"{num}__{lkey}"
         item = {
             "id": g.get("id") or f"i18n_{lang}_{num}",
+            "key": combo_key,
             "lang": lang,
             "lang_label": g.get("lang_label") or info["native"],
             "lang_en": info["en"],
@@ -437,12 +482,18 @@ def normalize_catalog(
             "counts": g.get("counts") or {},
         }
         global_decks.append(item)
-        by_lang_style.setdefault(lang, {})[num] = item
+        # Preserve default layout deck in by_lang_style[lang][num] for schema compatibility
+        lang_style_bucket = by_lang_style.setdefault(lang, {})
+        if is_def_i18n or num not in lang_style_bucket:
+            lang_style_bucket[num] = item
+        by_lang_combo.setdefault(lang, {})[combo_key] = item
 
     global_decks.sort(
         key=lambda g: (
             LANG_ORDER.get(g["lang"], 99),
             int(g["style_num"]) if g["style_num"].isdigit() else 99,
+            0 if g["is_default"] else 1,
+            LAYOUT_ORDER.get(g["layout_key"], 99),
             g["id"],
         )
     )
@@ -494,6 +545,8 @@ def normalize_catalog(
 
     total_planned = len(decks) + len(global_decks)
 
+    extra_folders = extra_folders or {}
+
     return {
         "schema_version": "1.1",
         "generated_at": generated_at,
@@ -503,6 +556,7 @@ def normalize_catalog(
         "style_maker_notebook_url": STYLE_MAKER_URL,
         "start_guide_url": START_GUIDE_URL,
         "public_drive_folder_url": manifest.get("public_folder_url") or DRIVE_FOLDER_URL,
+        "public_drive_folders_by_lang": extra_folders,
         "chat_prompt_en": CHAT_PROMPT_EN,
         "summary": {
             "total_styles": len(styles_list),
@@ -524,6 +578,7 @@ def normalize_catalog(
         "decks": decks,
         "global_languages": global_decks,
         "by_lang_style": by_lang_style,
+        "by_lang_combo": by_lang_combo,
     }
 
 
@@ -647,14 +702,14 @@ def render_readme(cat: dict[str, Any]) -> str:
     lines.append("## Point Your AI Agent at This Repo")
     lines.append("")
     lines.append(
-        "Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, "
-        "query all 526 decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:"
+        f"Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, "
+        f"query all {total_live} live decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:"
     )
     lines.append("")
     lines.append("- **[`llms.txt`](llms.txt)** — Single raw URL listing all 39 styles, 10 layouts, and the exact combo URL formula (`https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt`)")
     lines.append("- **[`AGENTS.md`](AGENTS.md)** — Token-lean instructions for style matching, exact Gemini Notebook Chat prompting, API/MCP automation, and local `.pptx` generation")
     lines.append("- **[`.agents/skills/gemini-notebook-editable-slides/SKILL.md`](.agents/skills/gemini-notebook-editable-slides/SKILL.md)** — Drop-in Agent Skill you can copy straight into any agent's skills folder")
-    lines.append("- **[`catalog_390.json`](catalog_390.json)** — Machine-readable index of all 390 English combos + 136 native non-English decks (`google_slides_url`, `make_copy_url`, `pptx_download_url`, `style_file`, `chat_prompt_native`, and editable box counts)")
+    lines.append(f"- **[`catalog_390.json`](catalog_390.json)** — Machine-readable index of all {total_combos} English combos + {live_i18n} live native non-English decks ({total_i18n} total global entries; `google_slides_url`, `make_copy_url`, `pptx_download_url`, `style_file`, `chat_prompt_native`, and editable box counts)")
     lines.append("")
     lines.append("**Paste this straight into your agent:**")
     lines.append("")
@@ -730,8 +785,9 @@ def render_readme(cat: dict[str, Any]) -> str:
         for code in ("ja", "zh", "es"):
             if code in by_lang:
                 item = by_lang[code]
+                size_note = f"`{item['total']}` (39 styles x 10 layouts)" if item["total"] == 390 else f"`{item['total']}`"
                 lines.append(
-                    f"| **{item['lang_label']} ({item['lang_en']} · `{code}`)** | `{item['live']}` | `{item['total']}` | [Jump to {item['lang_en']}](DIRECTORY_390.md#{item['anchor']}) |"
+                    f"| **{item['lang_label']} ({item['lang_en']} · `{code}`)** | `{item['live']}` | {size_note} | [Jump to {item['lang_en']}](DIRECTORY_390.md#{item['anchor']}) |"
                 )
         other_codes = [c for c in by_lang if c not in {"en", "ja", "zh", "es"}]
         if other_codes:
@@ -939,16 +995,21 @@ def render_directory(cat: dict[str, Any]) -> str:
             lines.append("")
 
         # Render dedicated sections for JA, ZH, ES
+        lang_folders = cat.get("public_drive_folders_by_lang") or {}
         for code in FULL_39_LANGS:
             lang_entries = [g for g in global_decks if g["lang"] == code]
             if not lang_entries:
                 continue
             info = LANG_INFO[code]
             live_cnt = sum(1 for g in lang_entries if g["status"] == "done")
+            folder_url = lang_folders.get(code) or cat["public_drive_folder_url"]
             lines.append(f'<a id="{info["anchor"]}"></a>')
             lines.append(f"### {info['native']} ({info['en']} · `{live_cnt} / {len(lang_entries)}` Live)")
             lines.append("")
-            lines.extend(_format_i18n_table(lang_entries, cat["public_drive_folder_url"], include_lang_col=False))
+            if code in lang_folders:
+                lines.append(f"> **Public {info['en']} Drive Folder:** [{lang_folders[code]}]({lang_folders[code]})")
+                lines.append("")
+            lines.extend(_format_i18n_table(lang_entries, folder_url, include_lang_col=False))
             lines.append("")
 
         # Render remaining global proof languages
@@ -1129,8 +1190,9 @@ def render_docs_html(cat: dict[str, Any]) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Editable Google Slides for Gemini Notebook | 39 Styles x 10 Layouts</title>
-  <meta name="description" content="Open-source library of 39 visual styles x 10 slide layouts (390 ready-made .md files + multilingual global showcase) for making editable Google Slides inside Gemini Notebook." />
+  <meta name="description" content="Open-source library of 39 visual styles x 10 slide layouts (390 ready-made .md files + multilingual global showcase) for making editable Google Slides inside Gemini Notebook (formerly NotebookLM)." />
   <meta name="theme-color" content="#0b0d14" />
+  <link rel="canonical" href="https://bevelez.ai/editable-slides/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0c'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23d99622' stroke-opacity='0.7' stroke-width='2'/%3E%3Cpath d='M21 44V20h12.5c5.2 0 8.5 2.5 8.5 6.4 0 2.7-1.7 4.7-4.4 5.5 3.4.8 5.4 3 5.4 6.2 0 4.3-3.6 5.9-9.2 5.9H21zm5.4-14.3h6.4c2.4 0 3.8-1 3.8-2.8s-1.4-2.7-3.8-2.7h-6.4v5.5zm0 10.1h7c2.7 0 4.2-1 4.2-3.1 0-2-1.5-3.1-4.2-3.1h-7v6.2z' fill='%23f4f1ea'/%3E%3Crect x='44' y='40' width='5' height='4' fill='%23d99622'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1896,39 +1958,50 @@ def main() -> None:
         "--factory-dir",
         type=pathlib.Path,
         default=DEFAULT_FACTORY_DIR,
-        help="Path to scratch/factory_390 containing manifest.json and optional i18n_manifest.json",
+        help="Path to scratch/factory_390 containing manifest.json, i18n_manifest.json, and optional ja_351_manifest.json",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Parse manifests and verify rendering without writing README.md, DIRECTORY_390.md, catalog_390.json, or docs/index.html",
     )
     args = parser.parse_args()
 
-    manifest, i18n_raw, i18n_updated = load_factory_data(args.factory_dir)
-    catalog = normalize_catalog(manifest, i18n_raw, i18n_updated)
+    manifest, i18n_raw, i18n_updated, extra_folders = load_factory_data(args.factory_dir)
+    catalog = normalize_catalog(manifest, i18n_raw, i18n_updated, extra_folders)
 
-    readme_path = REPO_ROOT / "README.md"
-    directory_path = REPO_ROOT / "DIRECTORY_390.md"
-    catalog_path = REPO_ROOT / "catalog_390.json"
-    docs_path = REPO_ROOT / "docs" / "index.html"
-    docs_path.parent.mkdir(parents=True, exist_ok=True)
+    readme_out = render_readme(catalog)
+    directory_out = render_directory(catalog)
+    catalog_out = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    docs_out = render_docs_html(catalog)
 
-    readme_path.write_text(render_readme(catalog), encoding="utf-8")
-    directory_path.write_text(render_directory(catalog), encoding="utf-8")
-    catalog_path.write_text(
-        json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    docs_path.write_text(render_docs_html(catalog), encoding="utf-8")
+    if not args.dry_run:
+        readme_path = REPO_ROOT / "README.md"
+        directory_path = REPO_ROOT / "DIRECTORY_390.md"
+        catalog_path = REPO_ROOT / "catalog_390.json"
+        docs_path = REPO_ROOT / "docs" / "index.html"
+        docs_path.parent.mkdir(parents=True, exist_ok=True)
+
+        readme_path.write_text(readme_out, encoding="utf-8")
+        directory_path.write_text(directory_out, encoding="utf-8")
+        catalog_path.write_text(catalog_out, encoding="utf-8")
+        docs_path.write_text(docs_out, encoding="utf-8")
 
     s = catalog["summary"]
     lang_summary = ", ".join(
         f"{k}:{v['live']}/{v['total']}" for k, v in s["by_language"].items() if k != "en"
     )
+    mode_tag = "[DRY RUN — no files written] " if args.dry_run else ""
     print(
-        f"Synced gemini-notebook-editable-slides from {args.factory_dir}:\n"
+        f"{mode_tag}Synced gemini-notebook-editable-slides from {args.factory_dir}:\n"
         f"  - Styles: {s['total_styles']} | Layouts: {s['total_layouts']} | Combos: {s['total_combos']} | Topics: {s['total_topics']}\n"
         f"  - Live English Google Slides decks: {s['live_english_decks']} / {s['total_combos']} "
         f"({s['live_default_decks']} defaults + {s['live_mix_decks']} mixes)\n"
         f"  - Global Languages decks: {s['live_i18n_decks']} live / {s['total_i18n_entries']} total"
         + (f" ({lang_summary})" if lang_summary else "")
         + f"\n  - Total Planned Decks: {s['total_decks_planned']} | Total Live Now: {s['total_live_decks']}\n"
-        f"  - Regenerated: README.md, DIRECTORY_390.md, catalog_390.json, docs/index.html"
+        f"  - Targets: README.md ({len(readme_out)} B), DIRECTORY_390.md ({len(directory_out)} B), "
+        f"catalog_390.json ({len(catalog_out)} B), docs/index.html ({len(docs_out)} B)"
     )
 
 
