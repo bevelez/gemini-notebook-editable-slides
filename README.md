@@ -6,7 +6,7 @@
 
 **Understand anything in Gemini Notebook. In any style. Now as editable Google Slides.**
 
-`39 visual styles` · `10 slide layouts` · `390 ready-made .md mixes` · `526 Live Google Slides` · `12 Languages Ready` · `MIT Open Source`
+`39 visual styles` · `10 slide layouts` · `390 ready-made .md mixes` · `877 Live Google Slides` · `12 Languages Ready` · `MIT Open Source`
 
 [**Interactive 390 Explorer (`bevelez.ai`)**](https://bevelez.ai/editable-slides/) &nbsp;·&nbsp; [**Agent Instructions (`AGENTS.md`)**](AGENTS.md) &nbsp;·&nbsp; [**`llms.txt`**](llms.txt) &nbsp;·&nbsp; [**Full Deck Directory (`DIRECTORY_390.md`)**](DIRECTORY_390.md) &nbsp;·&nbsp; [**Style Maker (`#40`)**](https://notebook.google.com/notebook/74eec442-ec94-4b84-b2cd-2f6b2eeaa720) &nbsp;·&nbsp; [**Start Guide**](https://bevelez.ai/start/#c-3-2b)
 
@@ -45,7 +45,7 @@
   </tr>
 </table>
 
-Turn your PDFs, class notes, docs, articles, or links inside [**Gemini Notebook**](https://notebook.google.com/) into custom-illustrated **Google Slides** with editable titles, numbers, native tables, and speaker notes, right alongside **Studio Slide Deck**. **526 real Google Slides decks** are live right now (`390` English combinations + `136` native decks across 11 more languages), and all 390 ready-made `.md` style and combo files work in Gemini Notebook today. *(The Gemini Notebook team also has in-app improvements coming soon to make this even easier!)*
+Turn your PDFs, class notes, docs, articles, or links inside [**Gemini Notebook**](https://notebook.google.com/) into custom-illustrated **Google Slides** with editable titles, numbers, native tables, and speaker notes, right alongside **Studio Slide Deck**. **877 real Google Slides decks** are live right now (`390` English combinations + `487` native decks across 11 more languages), and all 390 ready-made `.md` style and combo files work in Gemini Notebook today.
 
 ---
 
@@ -59,7 +59,7 @@ Turn your PDFs, class notes, docs, articles, or links inside [**Gemini Notebook*
 Make a 5-slide editable PowerPoint (.pptx) presentation from my checked sources using the Editable Slides blueprint in my checked style file.
 ```
 
-Want more or fewer slides? Just change `5-slide` to `3-slide`, `8-slide`, or `10-slide` before sending. When the `.pptx` file appears in **Studio (right)** on a computer (or mobile web browser), click the three dots (**`⋮`**) and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes). Using the **Gemini Notebook mobile app**? Tap **Open** with the **Google Slides** app installed, or open the same notebook on your computer. **When you finish, uncheck the style file** in **Sources (left)** so it does not change your other Gemini Notebook answers or Audio Overviews.
+When the `.pptx` file appears in **Studio (right)**, click the three dots (**`⋮`**) and pick **Export to Google Slides** (Google Slides opens PowerPoint files cleanly with editable text boxes, numbers, tables, and speaker notes). **When you finish, uncheck the style file** in **Sources (left)** so it does not change your other Gemini Notebook answers or Audio Overviews.
 
 > Need help making a copy on a computer or phone? Read [`HOW_TO_AND_FAQ.md`](HOW_TO_AND_FAQ.md) or follow the 10-language walkthrough at [bevelez.ai/start/#c-3-2b](https://bevelez.ai/start/#c-3-2b).
 
@@ -67,12 +67,12 @@ Want more or fewer slides? Just change `5-slide` to `3-slide`, `8-slide`, or `10
 
 ## Point Your AI Agent at This Repo
 
-Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, query all 526 decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:
+Want **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, or your own agent** to pick styles, combine layouts, query all 877 live decks, or build editable slides from these blueprints? This repo ships with native agent discovery files:
 
-- **[`llms.txt`](llms.txt)** — Single raw URL listing all 39 styles, 10 layouts, and catalog links (`https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt`)
-- **[`AGENTS.md`](AGENTS.md)** — Token-lean instructions for style matching, exact Gemini Notebook Chat prompting, and local `.pptx` generation
+- **[`llms.txt`](llms.txt)** — Single raw URL listing all 39 styles, 10 layouts, and the exact combo URL formula (`https://raw.githubusercontent.com/bevelez/gemini-notebook-editable-slides/main/llms.txt`)
+- **[`AGENTS.md`](AGENTS.md)** — Token-lean instructions for style matching, exact Gemini Notebook Chat prompting, API/MCP automation, and local `.pptx` generation
 - **[`.agents/skills/gemini-notebook-editable-slides/SKILL.md`](.agents/skills/gemini-notebook-editable-slides/SKILL.md)** — Drop-in Agent Skill you can copy straight into any agent's skills folder
-- **[`catalog_390.json`](catalog_390.json)** — Machine-readable index of all 390 English combos + 136 native non-English decks (`google_slides_url`, `make_copy_url`, `pptx_download_url`, `style_file`, `chat_prompt_native`, and editable box counts)
+- **[`catalog_390.json`](catalog_390.json)** — Machine-readable index of all 390 English combos + 487 live native non-English decks (487 total global entries; `google_slides_url`, `make_copy_url`, `pptx_download_url`, `style_file`, `chat_prompt_native`, and editable box counts)
 
 **Paste this straight into your agent:**
 
@@ -117,12 +117,12 @@ All **39 files in [`styles/`](styles/)** and all **351 files in [`combos/`](comb
 - **Arabic (`العربية`):** Uses `Noto Naskh Arabic` + `Noto Sans Arabic` with right-aligned text and mirrored right-to-left reading flow.
 - **Turkish (`Türkçe`), Spanish (`Español`), Portuguese (`Português`), French, Italian, & Vietnamese:** Keeps each style's Latin-Extended Google Fonts (full glyph support for `ş, ğ, ı, İ, ö, ü, ç, ñ, ã, õ`) with automatic heading scaling for longer words.
 
-### Live Global Deck Counts (526 Decks Across 12 Languages)
+### Live Global Deck Counts (877 Decks Across 12 Languages)
 
 | Language | Live Google Slides | Catalog Size | Browse |
 | :--- | :---: | :---: | :--- |
 | **English (`en`)** | `390` | `390` (39 styles x 10 layouts) | [390-Deck Directory](DIRECTORY_390.md) |
-| **日本語 (Japanese · `ja`)** | `39` | `39` | [Jump to Japanese](DIRECTORY_390.md#lang-ja) |
+| **日本語 (Japanese · `ja`)** | `390` | `390` (39 styles x 10 layouts) | [Jump to Japanese](DIRECTORY_390.md#lang-ja) |
 | **简体中文 (Simplified Chinese · `zh`)** | `39` | `39` | [Jump to Simplified Chinese](DIRECTORY_390.md#lang-zh) |
 | **Español (Spanish · `es`)** | `39` | `39` | [Jump to Spanish](DIRECTORY_390.md#lang-es) |
 | **Other Global Languages** (繁體中文, Türkçe, Português, 한국어, Français, Italiano, Tiếng Việt, العربية) | `19` | `19` | [Jump to Global Proofs](DIRECTORY_390.md#lang-global-other) |
